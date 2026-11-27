@@ -1,0 +1,9 @@
+.gradle/
+build/
+local.properties
+generator/target/
+icons/src/main/res/drawable/
+icons/src/main/kotlin/
+icons/src/main/assets/
+*.iml
+.idea/

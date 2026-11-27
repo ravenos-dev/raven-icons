@@ -1,0 +1,3 @@
+[submodule "libs/weaver-icons"]
+	path = libs/weaver-icons
+	url = https://github.com/maxmaster55/weaver-icons
