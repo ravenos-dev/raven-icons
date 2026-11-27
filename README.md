@@ -41,3 +41,7 @@ Bump the library with `git -C libs/weaver-icons checkout <commit>` and commit th
 
 Generator: Apache-2.0. Icon data: **Lucide – ISC**, **Material Icons – Apache-2.0**; full notices in [NOTICE.md](NOTICE.md)
 and packaged in the AAR (`assets/licenses/`). Apps embedding these icons must ship those notices.
+
+## CI
+
+`ci/github-actions-ci.yml` is the workflow (checkout with `submodules: recursive`). Move it to `.github/workflows/ci.yml` once a token with the `workflow` scope is available (`gh auth refresh -s workflow`).
