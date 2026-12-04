@@ -37,6 +37,51 @@ git clone --recurse-submodules git@github.com:ravenos-dev/raven-icons.git
 `sheet/build/reports/contact-sheet.png` and fails if any Lucide icon is not stroked/round or renders as a filled blob.
 Bump the library with `git -C libs/weaver-icons checkout <commit>` and commit the new pin.
 
+## Support
+
+| | |
+|---|---|
+| minSdk | 26 |
+| ABIs | none at runtime (generator is a host Rust binary) |
+| Toolchain | JDK 17+, Android SDK; Rust (`cargo`), the Android NDK (r27c tested) and `cargo install cargo-ndk` for the native part |
+| Maven artifact | none: consume as a git submodule (below) |
+| Status | pre-1.0, API may change |
+
+## Install (git submodule + includeBuild)
+
+There is no Maven publishing. Pin the library as a submodule:
+
+```bash
+git submodule add https://github.com/ravenos-dev/raven-icons libs/raven-icons
+git submodule update --init --recursive
+```
+
+```kotlin
+// settings.gradle.kts
+includeBuild("libs/raven-icons") {
+    dependencySubstitution {
+        substitute(module("dev.ravenos.icons:icons")).using(project(":icons"))
+    }
+}
+
+// module build.gradle.kts
+dependencies { implementation("dev.ravenos.icons:icons") }
+```
+
+The app must use the same AGP and Kotlin versions as this build (Gradle refuses two AGP versions in one composite).
+Alternatively `include()` the module directory under your own plugins; its build script applies plugins without versions.
+The Gradle build runs `cargo ndk` for you, so `ANDROID_NDK_HOME` and cargo must be set up first.
+
+## Third-party licences
+
+| Component | Source | Licence |
+|---|---|---|
+| `libs/weaver-icons` (submodule) | https://github.com/maxmaster55/weaver-icons | MIT OR Apache-2.0; icon data Lucide (ISC), Material Icons (Apache-2.0) |
+
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Licensed under Apache-2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE.md).
+
 ## Licences
 
 Generator: Apache-2.0. Icon data: **Lucide – ISC**, **Material Icons – Apache-2.0**; full notices in [NOTICE.md](NOTICE.md)
